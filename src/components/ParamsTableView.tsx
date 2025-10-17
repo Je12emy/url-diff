@@ -1,4 +1,13 @@
 import type { ParamComparison } from "@/lib/url-diff";
+import {
+	Table,
+	TableBody,
+	TableCaption,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "./ui/table";
 
 interface ParamsTableViewProps {
 	comparisons: ParamComparison[];
@@ -7,43 +16,48 @@ interface ParamsTableViewProps {
 export function ParamsTableView({ comparisons }: ParamsTableViewProps) {
 	if (comparisons.length === 0) {
 		return (
-			<p className="text-gray-500">
+			<p className="text-muted-foreground">
 				Enter two valid URLs to see parameter differences.
 			</p>
 		);
 	}
 
 	return (
-		<div className="p-4 bg-gray-800 rounded-md">
-			<table className="w-full text-sm text-left">
-				<thead className="border-b border-gray-700 text-gray-400">
-					<tr>
-						<th className="p-2">Parameter Key</th>
-						<th className="p-2">Original URL</th>
-						<th className="p-2">Target URL</th>
-					</tr>
-				</thead>
-				<tbody>
+		<div className="rounded-md bg-gray-800 p-4">
+			<Table className="text-left">
+				<TableHeader className="border-gray-700 text-gray-400">
+					<TableRow className="border-gray-700">
+						<TableHead className="px-2">Parameter Key</TableHead>
+						<TableHead className="px-2">Original URL</TableHead>
+						<TableHead className="px-2">Target URL</TableHead>
+					</TableRow>
+				</TableHeader>
+				<TableBody className="border-gray-700">
 					{comparisons.map(
 						({ key, originalValue, targetValue, isDifferent }) => (
-							<tr
+							<TableRow
 								key={key}
-								className={`border-b border-gray-700 last:border-b-0 ${
-									isDifferent ? "bg-yellow-900/50" : ""
+								className={`border-gray-700 ${
+									isDifferent ? "bg-yellow-900/40" : ""
 								}`}
+								data-different={isDifferent || undefined}
 							>
-								<td className="p-2 font-mono text-cyan-400">{key}</td>
-								<td className="p-2 font-mono">
+								<TableCell className="font-mono text-cyan-400">{key}</TableCell>
+								<TableCell className="font-mono">
 									{originalValue ?? <span className="text-gray-500">--</span>}
-								</td>
-								<td className="p-2 font-mono">
+								</TableCell>
+								<TableCell className="font-mono">
 									{targetValue ?? <span className="text-gray-500">--</span>}
-								</td>
-							</tr>
+								</TableCell>
+							</TableRow>
 						),
 					)}
-				</tbody>
-			</table>
+				</TableBody>
+				<TableCaption>
+					{comparisons.filter((c) => c.isDifferent).length} differing
+					parameter(s) highlighted.
+				</TableCaption>
+			</Table>
 		</div>
 	);
 }
