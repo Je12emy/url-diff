@@ -1,5 +1,4 @@
 import * as Diff from "diff";
-import { decode } from "punycode";
 
 export interface PathDifference {
 	value: string;
