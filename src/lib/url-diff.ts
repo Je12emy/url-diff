@@ -23,19 +23,19 @@ export function diffUrls(
 	targetUrl: string,
 ): URLDiffResult | null {
 	try {
-		const original = new URL(decodeURIComponent(originalUrl));
-		const target = new URL(decodeURIComponent(targetUrl));
+		const original = new URL(originalUrl);
+		const target = new URL(targetUrl);
 
 		const pathDifferences = Diff.diffChars(original.pathname, target.pathname);
 
 		const originalParams = new Map<string, string>();
 		original.searchParams.forEach((value, key) => {
-			originalParams.set(key, value);
+			originalParams.set(key, decodeURIComponent(value));
 		});
 
 		const targetParams = new Map<string, string>();
 		target.searchParams.forEach((value, key) => {
-			targetParams.set(key, value);
+			targetParams.set(key, decodeURIComponent(value));
 		});
 
 		const allKeys = new Set([...originalParams.keys(), ...targetParams.keys()]);
