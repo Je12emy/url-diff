@@ -1,4 +1,5 @@
 import * as Diff from "diff";
+import { decode } from "punycode";
 
 export interface PathDifference {
 	value: string;
@@ -23,8 +24,8 @@ export function diffUrls(
 	targetUrl: string,
 ): URLDiffResult | null {
 	try {
-		const original = new URL(originalUrl);
-		const target = new URL(targetUrl);
+		const original = new URL(decodeURIComponent(originalUrl));
+		const target = new URL(decodeURIComponent(targetUrl));
 
 		const pathDifferences = Diff.diffChars(original.pathname, target.pathname);
 
