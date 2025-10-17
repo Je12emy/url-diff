@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import { diffUrls } from "@/lib/url-diff";
 import { cn } from "@/lib/utils";
 
@@ -253,17 +254,13 @@ export function SearchParamsSidebar({
 														className="h-7 text-[11px]"
 													/>
 													<div className="flex items-center gap-1">
-														<input
+														<Switch
 															id={`toggle-orig-${key}`}
-															type="checkbox"
 															checked={originalValue !== null}
-															onChange={(e) =>
-																updateOriginalParam(
-																	key,
-																	e.target.checked ? "" : null,
-																)
+															onCheckedChange={(checked) =>
+																updateOriginalParam(key, checked ? "" : null)
 															}
-															className="h-3 w-3 accent-primary"
+															aria-label="Toggle original param presence"
 														/>
 														<Label
 															htmlFor={`toggle-orig-${key}`}
@@ -287,17 +284,13 @@ export function SearchParamsSidebar({
 														className="h-7 text-[11px]"
 													/>
 													<div className="flex items-center gap-1">
-														<input
+														<Switch
 															id={`toggle-target-${key}`}
-															type="checkbox"
 															checked={targetValue !== null}
-															onChange={(e) =>
-																updateTargetParam(
-																	key,
-																	e.target.checked ? "" : null,
-																)
+															onCheckedChange={(checked) =>
+																updateTargetParam(key, checked ? "" : null)
 															}
-															className="h-3 w-3 accent-primary"
+															aria-label="Toggle target param presence"
 														/>
 														<Label
 															htmlFor={`toggle-target-${key}`}
