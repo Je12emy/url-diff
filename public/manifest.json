@@ -1,6 +1,7 @@
 {
-  "short_name": "TanStack App",
-  "name": "Create TanStack App Sample",
+  "short_name": "URL Diff",
+  "name": "URL Diff - Compare URLs",
+  "description": "Compare and diff URL query parameters to quickly see added, removed, and changed values.",
   "icons": [
     {
       "src": "favicon.ico",

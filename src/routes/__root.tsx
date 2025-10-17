@@ -14,7 +14,12 @@ export const Route = createRootRoute({
 				content: "width=device-width, initial-scale=1",
 			},
 			{
-				title: "TanStack Start Starter",
+				name: "description",
+				content:
+					"URL Diff helps you compare query parameters and values across multiple URLs to spot additions, removals, and changes fast.",
+			},
+			{
+				title: "URL Diff | Compare URLs",
 			},
 		],
 		links: [
