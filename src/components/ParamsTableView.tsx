@@ -23,34 +23,52 @@ export function ParamsTableView({ comparisons }: ParamsTableViewProps) {
 	}
 
 	return (
-		<div className="rounded-md bg-gray-800 p-4">
+		<div className="rounded-md bg-background-alt p-4 border border-border">
 			<Table className="text-left">
-				<TableHeader className="border-gray-700 text-gray-400">
-					<TableRow className="border-gray-700">
+				<TableHeader className="border-border text-muted-foreground">
+					<TableRow className="border-border">
 						<TableHead className="px-2">Parameter Key</TableHead>
 						<TableHead className="px-2">Original URL</TableHead>
 						<TableHead className="px-2">Target URL</TableHead>
 					</TableRow>
 				</TableHeader>
-				<TableBody className="border-gray-700">
+				<TableBody className="border-border">
 					{comparisons.map(
-						({ key, originalValue, targetValue, isDifferent }) => (
-							<TableRow
-								key={key}
-								className={`border-gray-700 ${
-									isDifferent ? "bg-yellow-900/40" : ""
-								}`}
-								data-different={isDifferent || undefined}
-							>
-								<TableCell className="font-mono text-cyan-400">{key}</TableCell>
-								<TableCell className="font-mono">
-									{originalValue ?? <span className="text-gray-500">--</span>}
-								</TableCell>
-								<TableCell className="font-mono">
-									{targetValue ?? <span className="text-gray-500">--</span>}
-								</TableCell>
-							</TableRow>
-						),
+						({ key, originalValue, targetValue, isDifferent }) => {
+							// Determine diff category similar to git conventions
+							let diffClass = "";
+							if (isDifferent) {
+								if (originalValue == null && targetValue != null) {
+									// Added
+									diffClass = "bg-success/15 border-success/40";
+								} else if (originalValue != null && targetValue == null) {
+									// Removed
+									diffClass = "bg-destructive/20 border-destructive/40";
+								} else if (originalValue !== targetValue) {
+									// Modified
+									diffClass = "bg-warning/25 border-warning/40";
+								}
+							}
+							return (
+								<TableRow
+									key={key}
+									className={`border-border transition-colors ${diffClass}`}
+									data-different={isDifferent || undefined}
+								>
+									<TableCell className="font-mono text-accent">{key}</TableCell>
+									<TableCell className="font-mono">
+										{originalValue ?? (
+											<span className="text-muted-foreground">--</span>
+										)}
+									</TableCell>
+									<TableCell className="font-mono">
+										{targetValue ?? (
+											<span className="text-muted-foreground">--</span>
+										)}
+									</TableCell>
+								</TableRow>
+							);
+						},
 					)}
 				</TableBody>
 				<TableCaption>

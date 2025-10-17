@@ -42,8 +42,13 @@ export function diffUrls(
 
 		const paramComparisons: ParamComparison[] = Array.from(allKeys).map(
 			(key) => {
-				const originalValue = originalParams.get(key) || null;
-				const targetValue = targetParams.get(key) || null;
+				// Preserve empty strings explicitly; only use null when key absent.
+				const originalValue = originalParams.has(key)
+					? (originalParams.get(key) ?? "")
+					: null;
+				const targetValue = targetParams.has(key)
+					? (targetParams.get(key) ?? "")
+					: null;
 				return {
 					key,
 					originalValue,

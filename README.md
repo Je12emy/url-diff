@@ -1,4 +1,4 @@
-Welcome to your new TanStack app! 
+Welcome to your new TanStack app!
 
 # Getting Started
 
@@ -29,18 +29,44 @@ pnpm test
 
 This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
 
+### Terminal Theme
+
+The application is configured with a "terminal" aesthetic inspired by vintage phosphor monitors:
+
+Palette highlights:
+
+- Background: `#0d0f11` near-black with subtle panels `#121417`
+- Foreground text: soft light gray `#d6d9e0`
+- Primary accent (neon green): `#00ff5a`
+- Secondary accent (cyan): `#3ddcff`
+- Warning: `#ffb347`, Error: `#ff3b30`, Success: `#21c55d`
+- Borders/Input: `#2a3138`
+
+All colors are exposed as CSS variables in `src/styles.css` under `:root` (and `.dark` if you choose to add other variants later). Components consume semantic tokens (`--primary`, `--accent`, `--background`, etc.), so you can adjust the theme by editing those variables without touching component files.
+
+Monospace font stack: JetBrains Mono, Fira Code, IBM Plex Mono, Menlo, Monaco, Consolas.
+
+Glow utility: apply the `terminal-glow` class to any element to give it a subtle phosphor halo.
+
+Focus styling: interactive elements use a green ring and a soft outline for accessibility.
+
+To customize:
+
+1. Open `src/styles.css` and change variable values under `:root`.
+2. Optionally add new semantic tokens (e.g., `--info`) and map them in components.
+3. Run `pnpm dev` to see changes live.
+
+If you prefer a lighter terminal theme, duplicate the current `:root` values into a `.light` class or modify `.dark` accordingly and toggle that class at the document root.
 
 ## Linting & Formatting
 
 This project uses [Biome](https://biomejs.dev/) for linting and formatting. The following scripts are available:
-
 
 ```bash
 pnpm lint
 pnpm format
 pnpm check
 ```
-
 
 ## Shadcn
 
@@ -50,9 +76,8 @@ Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
 pnpx shadcn@latest add button
 ```
 
-
-
 ## Routing
+
 This project uses [TanStack Router](https://tanstack.com/router). The initial setup is a file based router. Which means that the routes are managed as files in `src/routes`.
 
 ### Adding A Route
@@ -88,8 +113,8 @@ In the File Based Routing setup the layout is located in `src/routes/__root.tsx`
 Here is an example layout that includes a header:
 
 ```tsx
-import { Outlet, createRootRoute } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
+import { Outlet, createRootRoute } from "@tanstack/react-router";
+import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 
 import { Link } from "@tanstack/react-router";
 
@@ -106,13 +131,12 @@ export const Route = createRootRoute({
       <TanStackRouterDevtools />
     </>
   ),
-})
+});
 ```
 
 The `<TanStackRouterDevtools />` component is not required so you can remove it if you don't want it in your layout.
 
 More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
 
 ## Data Fetching
 
