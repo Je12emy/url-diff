@@ -126,14 +126,14 @@ export function SearchParamsSidebar({
 			<button
 				type="button"
 				onClick={() => setOpen((o) => !o)}
-				className="w-full flex items-center justify-between px-4 py-2 text-left text-sm font-semibold tracking-wide uppercase text-accent hover:bg-background/40 transition-colors"
+				className="w-full flex items-center justify-between px-5 py-3 text-left text-sm font-semibold tracking-wide uppercase text-accent hover:bg-background/40 transition-colors"
 				aria-expanded={open}
 			>
 				<span>Search Params Editor</span>
 				<span className="font-mono text-xs opacity-70">{open ? "−" : "+"}</span>
 			</button>
 			{open && (
-				<div className="p-4 space-y-4 border-t border-border">
+				<div className="px-6 py-5 space-y-6 border-t border-border">
 					{!isValid && (
 						<p className="text-xs text-muted-foreground">
 							Enter two valid absolute URLs to enable param editing.
@@ -142,47 +142,47 @@ export function SearchParamsSidebar({
 					{isValid && (
 						<form
 							onSubmit={handleAddParam}
-							className="space-y-2 border border-border rounded-md p-3 bg-background"
+							className="space-y-3 border border-border rounded-md px-4 py-5 bg-background shadow-sm"
 						>
-							<p className="text-xs font-medium text-muted-foreground">
+							<p className="text-[11px] font-semibold tracking-wide uppercase text-muted-foreground">
 								Add Parameter
 							</p>
-							<div className="grid grid-cols-3 gap-2 items-end">
-								<div className="space-y-1 col-span-1">
+							<div className="grid grid-cols-3 gap-4 items-end">
+								<div className="space-y-1.5 col-span-1">
 									<Label htmlFor={addKeyId}>Key</Label>
 									<Input
 										id={addKeyId}
 										placeholder="utm_source"
 										value={newKey}
 										onChange={(e) => setNewKey(e.target.value)}
-										className="h-8 text-xs"
+										className="h-9 text-xs"
 									/>
 								</div>
-								<div className="space-y-1 col-span-1">
+								<div className="space-y-1.5 col-span-1">
 									<Label htmlFor={addOriginalId}>Original</Label>
 									<Input
 										id={addOriginalId}
 										placeholder="value"
 										value={newOriginalValue}
 										onChange={(e) => setNewOriginalValue(e.target.value)}
-										className="h-8 text-xs"
+										className="h-9 text-xs"
 									/>
 								</div>
-								<div className="space-y-1 col-span-1">
+								<div className="space-y-1.5 col-span-1">
 									<Label htmlFor={addTargetId}>Target</Label>
 									<Input
 										id={addTargetId}
 										placeholder="value"
 										value={newTargetValue}
 										onChange={(e) => setNewTargetValue(e.target.value)}
-										className="h-8 text-xs"
+										className="h-9 text-xs"
 									/>
 								</div>
-								<div className="col-span-3 flex justify-end">
+								<div className="col-span-3 flex justify-end pt-1">
 									<button
 										type="submit"
 										disabled={!newKey.trim()}
-										className="inline-flex items-center gap-1 rounded-md bg-primary text-primary-foreground px-2 py-1 text-xs font-semibold disabled:opacity-50 disabled:pointer-events-none hover:bg-primary/90 transition-colors"
+										className="inline-flex items-center gap-1 rounded-md bg-primary text-primary-foreground px-3 py-1.5 text-xs font-semibold disabled:opacity-50 disabled:pointer-events-none hover:bg-primary/90 transition-colors shadow-sm"
 									>
 										Add
 									</button>
@@ -196,7 +196,7 @@ export function SearchParamsSidebar({
 						</p>
 					)}
 					{isValid && params.length > 0 && (
-						<ul className="space-y-2">
+						<ul className="space-y-3">
 							{params.map(
 								({ key, originalValue, targetValue, isDifferent }) => {
 									let diffClass = "";
@@ -213,7 +213,7 @@ export function SearchParamsSidebar({
 										<li
 											key={key}
 											className={cn(
-												"border border-border rounded-md p-2 text-xs space-y-2 group",
+												"border border-border rounded-md px-4 py-3 text-xs space-y-3 group bg-background/60 backdrop-blur-sm",
 												diffClass,
 											)}
 										>
@@ -236,8 +236,8 @@ export function SearchParamsSidebar({
 													Remove
 												</button>
 											</div>
-											<div className="grid grid-cols-2 gap-2 items-center">
-												<div className="space-y-1">
+											<div className="grid md:grid-cols-2 gap-6 gap-y-4 items-start">
+												<div className="space-y-2">
 													<Label
 														className="text-[10px]"
 														htmlFor={`orig-${key}`}
@@ -251,9 +251,9 @@ export function SearchParamsSidebar({
 														onChange={(e) =>
 															updateOriginalParam(key, e.target.value)
 														}
-														className="h-7 text-[11px]"
+														className="h-8 text-[11px]"
 													/>
-													<div className="flex items-center gap-1">
+													<div className="flex items-center gap-1.5 pt-1">
 														<Switch
 															id={`toggle-orig-${key}`}
 															checked={originalValue !== null}
@@ -270,7 +270,7 @@ export function SearchParamsSidebar({
 														</Label>
 													</div>
 												</div>
-												<div className="space-y-1">
+												<div className="space-y-2">
 													<Label className="text-[10px]" htmlFor={`tgt-${key}`}>
 														Target
 													</Label>
@@ -281,9 +281,9 @@ export function SearchParamsSidebar({
 														onChange={(e) =>
 															updateTargetParam(key, e.target.value)
 														}
-														className="h-7 text-[11px]"
+														className="h-8 text-[11px]"
 													/>
-													<div className="flex items-center gap-1">
+													<div className="flex items-center gap-1.5 pt-1">
 														<Switch
 															id={`toggle-target-${key}`}
 															checked={targetValue !== null}
