@@ -130,6 +130,7 @@ export function BulkPage() {
 										<TableHead className="px-2">Target</TableHead>
 										<TableHead className="px-2">Status</TableHead>
 										<TableHead className="px-2">Differing Params</TableHead>
+										<TableHead className="px-2">Nested Diff(s)</TableHead>
 									</TableRow>
 								</TableHeader>
 								<TableBody>
@@ -194,6 +195,33 @@ export function BulkPage() {
 															? r.diff.paramComparisons.filter(
 																	(c) => c.isDifferent,
 																).length
+															: "--"}
+													</TableCell>
+													<TableCell className="px-2 text-xs">
+														{r.diff
+															? (() => {
+																	const nestedCounts = r.diff.paramComparisons
+																		.filter((c) => c.nestedDiff)
+																		.map((c) => {
+																			const nd = c.nestedDiff;
+																			if (!nd) return 0;
+																			const paramDiffs =
+																				nd.paramComparisons.filter(
+																					(d) => d.isDifferent,
+																				).length;
+																			const pathDiff = nd.pathDifferences.some(
+																				(seg) => seg.added || seg.removed,
+																			)
+																				? 1
+																				: 0;
+																			return paramDiffs + pathDiff;
+																		});
+																	const totalNested = nestedCounts.reduce(
+																		(acc, n) => acc + n,
+																		0,
+																	);
+																	return totalNested;
+																})()
 															: "--"}
 													</TableCell>
 												</TableRow>

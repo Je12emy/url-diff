@@ -63,7 +63,7 @@ export function ParamsTableView({ comparisons }: ParamsTableViewProps) {
 										className={`border-border transition-colors ${diffClass}`}
 										data-different={isDifferent || undefined}
 									>
-										<TableCell className="font-mono text-accent">
+										<TableCell className="font-mono text-accent" title={key}>
 											<div className="flex items-center gap-2">
 												{nestedDiff && (
 													<button
@@ -78,12 +78,26 @@ export function ParamsTableView({ comparisons }: ParamsTableViewProps) {
 												<span>{key}</span>
 											</div>
 										</TableCell>
-										<TableCell className="font-mono">
+										<TableCell
+											className="font-mono"
+											title={
+												typeof originalValue === "string"
+													? originalValue
+													: undefined
+											}
+										>
 											{originalValue ?? (
 												<span className="text-muted-foreground">--</span>
 											)}
 										</TableCell>
-										<TableCell className="font-mono">
+										<TableCell
+											className="font-mono"
+											title={
+												typeof targetValue === "string"
+													? targetValue
+													: undefined
+											}
+										>
 											{targetValue ?? (
 												<span className="text-muted-foreground">--</span>
 											)}

@@ -32,9 +32,10 @@ samp {
 	--foreground: #d6d9e0; /* soft light gray */
 	--background-alt: #121417;
 	/* Greens & accents */
-	--primary: #00ff5a; /* bright phosphor green */
+	/* Slightly desaturated / darkened greens for less visual strain */
+	--primary: #0eea66; /* was #00ff5a */
 	--primary-foreground: #0d0f11; /* dark background for contrast */
-	--accent: #00e64d; /* softer secondary terminal green */
+	--accent: #0aca57; /* was #00e64d */
 	--accent-foreground: #081b10;
 	--secondary: #1b242c; /* panel background */
 	--secondary-foreground: #b5bbc4;
@@ -50,7 +51,7 @@ samp {
 	/* Borders & outlines */
 	--border: #2a3138;
 	--input: #2a3138;
-	--ring: #00ff5a;
+	--ring: #0eea66; /* match adjusted primary */
 	/* Charts (retro ANSI-ish) */
 	--chart-1: #00ff5a;
 	--chart-2: #3ddcff;
@@ -61,16 +62,16 @@ samp {
 	/* Sidebar */
 	--sidebar: #121417;
 	--sidebar-foreground: #d6d9e0;
-	--sidebar-primary: #00ff5a;
+	--sidebar-primary: #0eea66;
 	--sidebar-primary-foreground: #052910;
-	--sidebar-accent: #00e64d;
+	--sidebar-accent: #0aca57;
 	--sidebar-accent-foreground: #081b10;
 	--sidebar-border: #2a3138;
 	--sidebar-ring: #00ff5a;
 	/* Extras */
-	--glow: drop-shadow(0 0 0.25rem #00ff5a80);
-	--focus-outline: 0 0 0 3px #00ff5a66;
-	--selection-bg: #00ff5a33;
+	--glow: drop-shadow(0 0 0.25rem #0eea6680);
+	--focus-outline: 0 0 0 3px #0eea6666;
+	--selection-bg: #0eea6633;
 	--selection-fg: #d6d9e0;
 }
 
@@ -82,19 +83,19 @@ samp {
 	--card-foreground: #d6d9e0;
 	--popover: #121417;
 	--popover-foreground: #d6d9e0;
-	--primary: #00ff5a;
+	--primary: #0eea66;
 	--primary-foreground: #0d0f11;
 	--secondary: #1b242c;
 	--secondary-foreground: #b5bbc4;
 	--muted: #1a1e22;
 	--muted-foreground: #5e6a76;
-	--accent: #00e64d;
+	--accent: #0aca57;
 	--accent-foreground: #081b10;
 	--destructive: #ff3b30;
 	--destructive-foreground: #2d0606;
 	--border: #2a3138;
 	--input: #2a3138;
-	--ring: #00ff5a;
+	--ring: #0eea66;
 	--chart-1: #00ff5a;
 	--chart-2: #3ddcff;
 	--chart-3: #ffb347;
@@ -102,9 +103,9 @@ samp {
 	--chart-5: #c084fc;
 	--sidebar: #121417;
 	--sidebar-foreground: #d6d9e0;
-	--sidebar-primary: #00ff5a;
+	--sidebar-primary: #0eea66;
 	--sidebar-primary-foreground: #052910;
-	--sidebar-accent: #00e64d;
+	--sidebar-accent: #0aca57;
 	--sidebar-accent-foreground: #081b10;
 	--sidebar-border: #2a3138;
 	--sidebar-ring: #00ff5a;

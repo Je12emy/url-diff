@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { URLDiffResult } from "@/lib/url-diff";
 import {
 	Table,
@@ -16,6 +17,10 @@ interface NestedDiffProps {
 // Renders a compact view of a nested URL diff (path + params)
 export function NestedDiff({ diff, className }: NestedDiffProps) {
 	const differingParams = diff.paramComparisons.filter((p) => p.isDifferent);
+	const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+	function toggle(key: string) {
+		setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
+	}
 	return (
 		<div className={"space-y-3 " + (className ?? "")}>
 			<div className="space-y-1">
@@ -78,25 +83,48 @@ export function NestedDiff({ diff, className }: NestedDiffProps) {
 								if (isAdded) cls = "bg-success/20";
 								else if (isRemoved) cls = "bg-destructive/30";
 								else if (isModified) cls = "bg-warning/30";
+								const open = expanded[p.key] || false;
 								return (
-									<TableRow
-										key={p.key}
-										className={`border-border text-[11px] ${cls}`}
-									>
-										<TableCell className="font-mono text-accent break-all">
-											{p.key}
-										</TableCell>
-										<TableCell className="font-mono break-all">
-											{p.originalValue ?? (
-												<span className="text-muted-foreground">--</span>
-											)}
-										</TableCell>
-										<TableCell className="font-mono break-all">
-											{p.targetValue ?? (
-												<span className="text-muted-foreground">--</span>
-											)}
-										</TableCell>
-									</TableRow>
+									<>
+										<TableRow
+											key={p.key}
+											className={`border-border text-[11px] ${cls}`}
+											data-nested-diff={p.nestedDiff ? true : undefined}
+										>
+											<TableCell className="font-mono text-accent break-all">
+												<div className="flex items-center gap-2">
+													{p.nestedDiff && (
+														<button
+															className="text-[10px] uppercase tracking-wide font-semibold px-1.5 py-0.5 rounded bg-muted hover:bg-muted/80 text-muted-foreground"
+															type="button"
+															onClick={() => toggle(p.key)}
+															aria-expanded={open}
+														>
+															{open ? "Hide" : "View"}
+														</button>
+													)}
+													<span>{p.key}</span>
+												</div>
+											</TableCell>
+											<TableCell className="font-mono break-all">
+												{p.originalValue ?? (
+													<span className="text-muted-foreground">--</span>
+												)}
+											</TableCell>
+											<TableCell className="font-mono break-all">
+												{p.targetValue ?? (
+													<span className="text-muted-foreground">--</span>
+												)}
+											</TableCell>
+										</TableRow>
+										{open && p.nestedDiff && (
+											<tr className="border-border">
+												<td colSpan={3} className="p-3 bg-background/60">
+													<NestedDiff diff={p.nestedDiff} />
+												</td>
+											</tr>
+										)}
+									</>
 								);
 							})}
 						</TableBody>
