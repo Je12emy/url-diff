@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useId, useMemo, useState } from "react";
+import { NestedDiff } from "@/components/NestedDiff";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -25,10 +26,12 @@ export const Route = createFileRoute("/bulk")({
 	component: BulkPage,
 });
 
-function BulkPage() {
+export function BulkPage() {
 	const [rows, setRows] = useState<BulkRow[]>([]);
 	const [parseError, setParseError] = useState<string | null>(null);
 	const [loading, setLoading] = useState(false);
+	// Track which rows are expanded
+	const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 	const inputId = useId();
 
 	const onFile = useCallback(async (file: File | null) => {
@@ -69,6 +72,10 @@ function BulkPage() {
 		}
 		return { total, invalid, differing };
 	}, [rows]);
+
+	function toggleRow(key: string) {
+		setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
+	}
 
 	return (
 		<div className="min-h-screen bg-background text-foreground relative overflow-hidden">
@@ -146,37 +153,102 @@ function BulkPage() {
 										}
 										// Create a stable key from original+target
 										const key = `${r.original}|${r.target}|${i}`;
+										const isOpen = expanded[key] || false;
 										return (
-											<TableRow
-												key={key}
-												className={`border-border ${diffClass}`}
-											>
-												<TableCell className="px-2 text-xs text-muted-foreground">
-													{i + 1}
-												</TableCell>
-												<TableCell
-													className="max-w-[280px] truncate font-mono"
-													title={r.original}
+											<>
+												<TableRow
+													key={key}
+													className={`border-border ${diffClass}`}
+													data-expanded={isOpen || undefined}
 												>
-													{r.original}
-												</TableCell>
-												<TableCell
-													className="max-w-[280px] truncate font-mono"
-													title={r.target}
-												>
-													{r.target}
-												</TableCell>
-												<TableCell className="px-2 text-xs font-semibold uppercase tracking-wide">
-													{status}
-												</TableCell>
-												<TableCell className="px-2 text-xs">
-													{r.diff
-														? r.diff.paramComparisons.filter(
-																(c) => c.isDifferent,
-															).length
-														: "--"}
-												</TableCell>
-											</TableRow>
+													<TableCell className="px-2 text-xs text-muted-foreground">
+														<div className="flex items-center gap-2">
+															<button
+																className="text-[10px] uppercase tracking-wide font-semibold px-1.5 py-0.5 rounded bg-muted hover:bg-muted/80 text-muted-foreground"
+																type="button"
+																onClick={() => toggleRow(key)}
+																aria-expanded={isOpen}
+															>
+																{isOpen ? "Hide" : "View"}
+															</button>
+															<span>{i + 1}</span>
+														</div>
+													</TableCell>
+													<TableCell
+														className="max-w-[280px] truncate font-mono"
+														title={r.original}
+													>
+														{r.original}
+													</TableCell>
+													<TableCell
+														className="max-w-[280px] truncate font-mono"
+														title={r.target}
+													>
+														{r.target}
+													</TableCell>
+													<TableCell className="px-2 text-xs font-semibold uppercase tracking-wide">
+														{status}
+													</TableCell>
+													<TableCell className="px-2 text-xs">
+														{r.diff
+															? r.diff.paramComparisons.filter(
+																	(c) => c.isDifferent,
+																).length
+															: "--"}
+													</TableCell>
+												</TableRow>
+												{isOpen && r.diff && (
+													<tr className="border-border">
+														<td colSpan={5} className="p-4 bg-background/60">
+															<div className="space-y-4">
+																<p className="text-[10px] font-semibold tracking-wide uppercase text-muted-foreground">
+																	Path Diff
+																</p>
+																<code className="block text-xs font-mono border border-border rounded bg-background-alt p-2 overflow-x-auto">
+																	{r.diff.pathDifferences.map((seg) => {
+																		if (seg.added)
+																			return (
+																				<span
+																					key={seg.value + Math.random()}
+																					className="bg-success/25 text-success px-0.5"
+																				>
+																					{seg.value}
+																				</span>
+																			);
+																		if (seg.removed)
+																			return (
+																				<span
+																					key={seg.value + Math.random()}
+																					className="bg-destructive/30 text-destructive line-through px-0.5"
+																				>
+																					{seg.value}
+																				</span>
+																			);
+																		return (
+																			<span key={seg.value + Math.random()}>
+																				{seg.value}
+																			</span>
+																		);
+																	})}
+																</code>
+																<div className="space-y-2">
+																	<p className="text-[10px] font-semibold tracking-wide uppercase text-muted-foreground">
+																		Query Params
+																	</p>
+																	{r.diff.paramComparisons.length === 0 && (
+																		<p className="text-[11px] text-muted-foreground">
+																			No query parameters.
+																		</p>
+																	)}
+																	{r.diff.paramComparisons.length > 0 && (
+																		<NestedDiff diff={r.diff} />
+																	)}
+																</div>
+															</div>
+														</td>
+													</tr>
+												)}
+											</>
 										);
 									})}
 								</TableBody>

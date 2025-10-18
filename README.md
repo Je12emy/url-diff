@@ -125,6 +125,15 @@ Potential enhancements:
 - URL validation & normalization (strip tracking params globally)
 - Worker offloading for performance
 
+### Row Expansion (Detailed Diff)
+
+In the bulk results table each row now includes a small `View` toggle next to its index. Clicking this toggle expands an inline panel showing:
+
+- A path diff with added segments highlighted in green and removed segments struck-through in red.
+- A nested query parameter table reusing the same highlighting conventions (added / removed / modified).
+
+Use the `Hide` toggle to collapse the panel. This enables quick spot checks on specific URL pairs without leaving bulk mode.
+
 ````
 
 ## Styling
