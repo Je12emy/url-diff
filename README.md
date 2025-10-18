@@ -19,6 +19,7 @@ Compare and diff URL query parameters across multiple URLs. Paste two or more UR
 - Privacy-friendly – all parsing done client-side
 - Nested URL diffing: if a query parameter's value is itself a URL, its path and its own query parameters are diffed recursively (up to a configurable depth) so you can inspect redirect chains or embedded tracking links.
 - Bulk CSV diff: upload a CSV of URL pairs and get an aggregated overview of differing params across many comparisons.
+- Persistent top navigation bar to switch between single URL diffing (`Single Diff`) and bulk CSV comparisons (`Bulk Diff`).
 
 ## Logo
 
@@ -33,13 +34,22 @@ pnpm install
 pnpm start
 ```
 
+Then open http://localhost:3000. Use the top nav bar:
+
+- "Single Diff" for comparing two individual URLs
+- "Bulk Diff" for uploading a CSV of URL pairs
+
+The active section is highlighted for clarity.
+
+````
+
 ## Building For Production
 
 To build this application for production:
 
 ```bash
 pnpm build
-```
+````
 
 ## Testing
 

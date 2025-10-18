@@ -22,7 +22,7 @@ export function NestedDiff({ diff, className }: NestedDiffProps) {
 		setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
 	}
 	return (
-		<div className={"space-y-3 " + (className ?? "")}>
+		<div className={`space-y-3 ${className ?? ""}`}>
 			<div className="space-y-1">
 				<p className="text-[10px] font-semibold tracking-wide uppercase text-muted-foreground">
 					Nested Path Diff

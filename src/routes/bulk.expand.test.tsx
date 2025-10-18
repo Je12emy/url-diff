@@ -15,13 +15,19 @@ describe("BulkPage row expansion", () => {
 
 		const input = screen.getByLabelText(/csv file/i) as HTMLInputElement;
 		const file = createCsvFile(csv);
+		// Ensure .text exists (older jsdom versions may omit)
+		if (!("text" in file)) {
+			Object.defineProperty(file, "text", { value: async () => csv });
+		}
 		// Simulate file selection
 		await fireEvent.change(input, { target: { files: [file] } });
 
 		// Row should appear with a View button
 		const viewBtn = await screen.findByRole("button", { name: /view/i });
 		expect(viewBtn).toBeTruthy();
-		expect(screen.getByText(/Differing/i)).toBeTruthy();
+		// There can be multiple occurrences of the word Differing; ensure at least one status cell rendered
+		const differingEls = screen.getAllByText(/Differing/i);
+		expect(differingEls.length).toBeGreaterThan(0);
 
 		// Expand
 		fireEvent.click(viewBtn);
