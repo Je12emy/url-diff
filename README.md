@@ -18,6 +18,7 @@ Compare and diff URL query parameters across multiple URLs. Paste two or more UR
 - Copy/export tabular diff (planned)
 - Privacy-friendly – all parsing done client-side
 - Nested URL diffing: if a query parameter's value is itself a URL, its path and its own query parameters are diffed recursively (up to a configurable depth) so you can inspect redirect chains or embedded tracking links.
+- Bulk CSV diff: upload a CSV of URL pairs and get an aggregated overview of differing params across many comparisons.
 
 ## Logo
 
@@ -81,6 +82,48 @@ Parameters whose values are nested URLs display a small "View" toggle in the par
 - A nested parameters table with added/removed/modified highlighting similar to the top-level diff.
 
 Collapse the pane again with the "Hide" toggle.
+
+## Bulk CSV Diffing
+
+Navigate to `/bulk` (or add a link in your UI) to access the Bulk URL Diff feature.
+
+### CSV Format
+
+Provide a header row containing columns named either `original` & `target` or `original_url` & `target_url` (case-insensitive). Extra columns are ignored.
+
+Example:
+
+```csv
+original,target
+https://example.com?a=1&b=2,https://example.com?a=1&b=3
+https://a.com/path?x=foo,https://a.com/path?x=foo
+```
+
+### Output Summary
+
+Once uploaded, each row is classified as:
+
+- Differing: At least one query parameter value changed or added/removed.
+- Identical: No param-level differences detected.
+- Invalid/Missing: One or both URL fields empty or invalid.
+
+For nested URL values inside parameters, the same recursive diff applies and contributes to the differing count.
+
+### Notes & Limits
+
+- Parsing is done client-side; large files may impact memory. Consider chunking for very large datasets (>5k rows).
+- Quoted fields with commas are minimally supported (double quotes and escaped quotes). For more advanced CSV needs, integrate a library like PapaParse.
+- Errors (missing headers, unreadable file) display inline and abort processing.
+
+### Extending Bulk Mode
+
+Potential enhancements:
+
+- Downloadable CSV/JSON report of differences
+- Filtering (show only differing rows)
+- Progress bar & streaming parser for very large files
+- URL validation & normalization (strip tracking params globally)
+- Worker offloading for performance
 
 ````
 
