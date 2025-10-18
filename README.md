@@ -1,6 +1,29 @@
-Welcome to your new TanStack app!
+<div align="center">
 
-# Getting Started
+# URL Diff
+
+Compare and diff URL query parameters across multiple URLs. Paste two or more URLs and instantly see added, removed, and changed parameters and values. Useful for debugging redirects, marketing tags (UTM), A/B test params, or backend integration changes.
+
+![Logo](src/logo.svg)
+
+</div>
+
+---
+
+## Features
+
+- Fast diff of query parameters (added / removed / modified)
+- Preserves empty string values to catch subtle issues
+- Clean terminal-inspired UI theme (accessible & keyboard-friendly)
+- Copy/export tabular diff (planned)
+- Privacy-friendly – all parsing done client-side
+- Nested URL diffing: if a query parameter's value is itself a URL, its path and its own query parameters are diffed recursively (up to a configurable depth) so you can inspect redirect chains or embedded tracking links.
+
+## Logo
+
+The SVG logo lives at `src/logo.svg`. You can replace or recolor it by editing the fill values in the `<style>` block. To use it in the app, import it or reference it via `<img src="/src/logo.svg" alt="URL Diff logo" />`.
+
+## Getting Started
 
 To run this application:
 
@@ -9,7 +32,7 @@ pnpm install
 pnpm start
 ```
 
-# Building For Production
+## Building For Production
 
 To build this application for production:
 
@@ -21,9 +44,45 @@ pnpm build
 
 This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
 
-```bash
+````bash
 pnpm test
+### Nested URL Diffing
+
+`diffUrls(original, target)` will automatically attempt to parse each query parameter value as a URL if it matches a `scheme://` pattern. When both sides are valid URLs, a nested diff is attached to that parameter under `nestedDiff`, containing its own `pathDifferences` and `paramComparisons`.
+
+Basic example:
+
+```ts
+import { diffUrls } from "./src/lib/url-diff";
+
+const res = diffUrls(
+  "https://host.com/?redirect=https://example.com/path/one?a=1",
+  "https://host.com/?redirect=https://example.com/path/two?a=2"
+);
+
+const redirectParam = res?.paramComparisons.find(p => p.key === 'redirect');
+// redirectParam?.nestedDiff?.pathDifferences -> diff of /path/one vs /path/two
+// redirectParam?.nestedDiff?.paramComparisons -> shows 'a' changed from 1 to 2
+````
+
+You can control recursion depth via an optional third argument `{ maxDepth }` if you process URLs that may themselves contain nested URLs as values:
+
+```ts
+diffUrls(urlA, urlB, { maxDepth: 2 });
 ```
+
+If parsing fails or values are not valid URLs, `nestedDiff` is simply omitted.
+
+#### Viewing Nested Diffs in the UI
+
+Parameters whose values are nested URLs display a small "View" toggle in the parameters table. Click it to expand an inline pane showing:
+
+- A character-level path diff with added segments highlighted in green and removed segments struck-through in red.
+- A nested parameters table with added/removed/modified highlighting similar to the top-level diff.
+
+Collapse the pane again with the "Hide" toggle.
+
+````
 
 ## Styling
 
@@ -66,7 +125,7 @@ This project uses [Biome](https://biomejs.dev/) for linting and formatting. The 
 pnpm lint
 pnpm format
 pnpm check
-```
+````
 
 ## Shadcn
 

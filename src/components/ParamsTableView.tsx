@@ -1,4 +1,6 @@
+import { useState } from "react";
 import type { ParamComparison } from "@/lib/url-diff";
+import { NestedDiff } from "./NestedDiff";
 import {
 	Table,
 	TableBody,
@@ -14,6 +16,10 @@ interface ParamsTableViewProps {
 }
 
 export function ParamsTableView({ comparisons }: ParamsTableViewProps) {
+	const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+	function toggle(key: string) {
+		setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
+	}
 	if (comparisons.length === 0) {
 		return (
 			<p className="text-muted-foreground">
@@ -34,7 +40,8 @@ export function ParamsTableView({ comparisons }: ParamsTableViewProps) {
 				</TableHeader>
 				<TableBody className="border-border">
 					{comparisons.map(
-						({ key, originalValue, targetValue, isDifferent }) => {
+						({ key, originalValue, targetValue, isDifferent, nestedDiff }) => {
+							const open = expanded[key] || false;
 							// Determine diff category similar to git conventions
 							let diffClass = "";
 							if (isDifferent) {
@@ -50,23 +57,46 @@ export function ParamsTableView({ comparisons }: ParamsTableViewProps) {
 								}
 							}
 							return (
-								<TableRow
-									key={key}
-									className={`border-border transition-colors ${diffClass}`}
-									data-different={isDifferent || undefined}
-								>
-									<TableCell className="font-mono text-accent">{key}</TableCell>
-									<TableCell className="font-mono">
-										{originalValue ?? (
-											<span className="text-muted-foreground">--</span>
-										)}
-									</TableCell>
-									<TableCell className="font-mono">
-										{targetValue ?? (
-											<span className="text-muted-foreground">--</span>
-										)}
-									</TableCell>
-								</TableRow>
+								<>
+									<TableRow
+										key={key}
+										className={`border-border transition-colors ${diffClass}`}
+										data-different={isDifferent || undefined}
+									>
+										<TableCell className="font-mono text-accent">
+											<div className="flex items-center gap-2">
+												{nestedDiff && (
+													<button
+														type="button"
+														className="text-[10px] uppercase tracking-wide font-semibold px-1.5 py-0.5 rounded bg-muted hover:bg-muted/80 text-muted-foreground"
+														onClick={() => toggle(key)}
+														aria-expanded={open}
+													>
+														{open ? "Hide" : "View"}
+													</button>
+												)}
+												<span>{key}</span>
+											</div>
+										</TableCell>
+										<TableCell className="font-mono">
+											{originalValue ?? (
+												<span className="text-muted-foreground">--</span>
+											)}
+										</TableCell>
+										<TableCell className="font-mono">
+											{targetValue ?? (
+												<span className="text-muted-foreground">--</span>
+											)}
+										</TableCell>
+									</TableRow>
+									{open && nestedDiff && (
+										<tr className="border-border">
+											<td colSpan={3} className="p-3 bg-background/60">
+												<NestedDiff diff={nestedDiff} />
+											</td>
+										</tr>
+									)}
+								</>
 							);
 						},
 					)}
